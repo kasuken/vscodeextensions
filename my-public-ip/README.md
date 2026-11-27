@@ -1,30 +1,22 @@
-# My Public Ip for Visual Studio Code
+# My Public IP
 
-With this extension you can see your public ip in the status bar.
+Display your public IP address in the VS Code status bar.
 
 ## Features
 
-Show the public ip and get more information from whatismyip site.
+- Shows and refreshes the public IPv4 or IPv6 address.
+- Click the status bar item to open IP details in your browser.
+- Run **My Public IP: Refresh** to fetch the address again.
+- Refreshes automatically once per hour.
+
+## Privacy
+
+The extension requests your public IP from ipify to display it and does not store it. Click-through details open whatismyip.com.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+Visual Studio Code 1.148 or later and an internet connection.
 
+## Development
 
-## Known Issues
-
-No issues at the moment.
-
-## Release Notes
-
-
-### 0.0.5
-
-Initial release
-
-### For more information
-
-* [Github Repository](https://github.com/kasuken/vscodeextensions)
-* [Visual Studio Extensions](https://www.emanuelebartolesi.com/vscodeextensions)
-
-**Enjoy!**
+Run `npm test` from this directory.

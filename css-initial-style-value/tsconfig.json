@@ -1,15 +1,18 @@
 {
 	"compilerOptions": {
-		"module": "commonjs",
-		"target": "es6",
+		"module": "Node16",
+		"moduleResolution": "Node16",
+		"target": "ES2022",
 		"outDir": "out",
 		"lib": [
-			"es6"
+			"ES2022"
 		],
+		"types": ["node", "mocha"],
 		"sourceMap": true,
 		"rootDir": "src",
 		"strict": true,
-		"resolveJsonModule": true
+		"resolveJsonModule": true,
+		"skipLibCheck": true
 	},
 	"exclude": [
 		"node_modules",

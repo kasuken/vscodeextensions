@@ -22,14 +22,18 @@ export function activate(context: vscode.ExtensionContext) {
 	
 	const initialValuesHoverProvider: vscode.HoverProvider = {
 		provideHover(doc, pos): vscode.ProviderResult<vscode.Hover> {
-			const range = doc.getWordRangeAtPosition(pos, /[a-z\-]+:/ig);
+			const range = doc.getWordRangeAtPosition(pos, /[a-z-][\w-]*/i);
 
 			if (range === undefined) {
 				return;
 			}
 
-			const initialValue = getInitialValue(doc.getText(range));
-			const mdnUrl = getMdnUrl(doc.getText(range));
+			const propertyName = doc.getText(range).toLowerCase();
+			if (propertyName.startsWith('--') || !/^\s*:/.test(doc.lineAt(pos).text.slice(range.end.character))) {
+				return;
+			}
+			const initialValue = getInitialValue(propertyName);
+			const mdnUrl = getMdnUrl(propertyName);
 
 			if (initialValue === undefined) {
 				return;
@@ -52,20 +56,23 @@ export function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(disposable);
 }
 
-function getInitialValue(word: string): string | string[] {
-	return propertyValues[word.substring(0, word.length - 1)].initial;
+export function getInitialValue(word: string): string | string[] | undefined {
+	return propertyValues[word]?.initial;
 }
 
-function getMdnUrl(word: string): string | undefined {
-	return propertyValues[word.substring(0, word.length - 1)].mdn_url;
+export function getMdnUrl(word: string): string | undefined {
+	return propertyValues[word]?.mdn_url;
 }
 
-function buildHoverText(initialValue: string | string[], mdnUrl: string | undefined): vscode.MarkdownString {
+export function buildHoverText(initialValue: string | string[], mdnUrl: string | undefined): vscode.MarkdownString {
 	let value = '';
 
 	if (Array.isArray(initialValue)) {
-		const properties = initialValue.map(item => {
-			return `- ${item}: \`${propertyValues[item].initial}\``;
+		const properties = initialValue.flatMap(item => {
+			const initial = propertyValues[item]?.initial;
+			return initial === undefined
+				? []
+				: [`- ${item}: \`${Array.isArray(initial) ? initial.join(', ') : initial}\``];
 		});
 
 		value = `
@@ -77,9 +84,13 @@ ${properties.join('\n')}
 		value = `Initial value: \`${initialValue}\``;
 	}
 
-	value = value + `\n\n [Read More on MDN]:(${mdnUrl}`;
+	if (mdnUrl) {
+		value += `\n\n[Read more on MDN](${mdnUrl})`;
+	}
 
-	return new vscode.MarkdownString(value);
+	const markdown = new vscode.MarkdownString(value);
+	markdown.supportHtml = false;
+	return markdown;
 }
 
 export function deactivate() { }

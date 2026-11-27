@@ -2,9 +2,9 @@
 	"name": "css-initial-style-value",
 	"displayName": "CSS Initial Style Value",
 	"description": "Display the default/initial value for each css style property.",
-	"version": "1.0.2",
+	"version": "2.0.0",
 	"engines": {
-		"vscode": "^1.37.0"
+		"vscode": "^1.148.0"
 	},
 	"categories": [
 		"Other",
@@ -18,22 +18,24 @@
 	],
 	"contributes": {},
 	"publisher": "emanuelebartolesi",
+	"license": "MIT",
 	"author": {
 		"name": "Emanuele Bartolesi"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/kasuken/vscodeextensions"
+		"url": "https://github.com/kasuken/vscodeextensions.git",
+		"directory": "css-initial-style-value"
 	},
 	"bugs": {
 		"url": "https://github.com/kasuken/vscodeextensions/issues",
 		"email": "bartolesiemanuele@hotmail.com"
 	},
 	"homepage": "https://github.com/kasuken/vscodeextensions/blob/master/README.md",
-	"icon": "images/data.png",
+	"icon": "images/icon.png",
 	"galleryBanner": {
-		"color": "#FFFFFF",
-		"theme": "light"
+		"color": "#07112E",
+		"theme": "dark"
 	},
 	"main": "./out/extension.js",
 	"scripts": {
@@ -44,14 +46,11 @@
 		"test": "node ./out/test/runTest.js"
 	},
 	"devDependencies": {
-		"@types/glob": "^7.1.1",
-		"@types/mocha": "^5.2.6",
-		"@types/node": "^10.12.21",
-		"@types/vscode": "^1.37.0",
-		"glob": "^7.1.4",
-		"mocha": "^6.1.4",
-		"typescript": "^3.3.1",
-		"tslint": "^5.12.1",
-		"vscode-test": "^1.0.2"
+		"@types/mocha": "^10.0.10",
+		"@types/node": "^26.6.11",
+		"@types/vscode": "^1.146.0",
+		"mocha": "^12.0.3",
+		"typescript": "^7.0.2",
+		"@vscode/test-electron": "^3.1.0"
 	}
 }

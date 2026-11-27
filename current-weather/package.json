@@ -1,39 +1,40 @@
 {
     "name": "current-weather",
     "displayName": "Current Weather",
-    "description": "Display the current weather in the status bar",
-    "version": "0.0.1",
+    "description": "Current weather near your IP-based location in the status bar",
+    "version": "1.0.0",
     "publisher": "emanuelebartolesi",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/kasuken/vscodeextensions.git",
+        "directory": "current-weather"
+    },
     "engines": {
-        "vscode": "^1.25.0"
+        "vscode": "^1.148.0"
+    },
+    "icon": "images/icon.png",
+    "galleryBanner": {
+        "color": "#07112E",
+        "theme": "dark"
     },
     "categories": [
         "Other"
     ],
     "activationEvents": [
-        "*"
+        "onStartupFinished"
     ],
-    "main": "./extension",
+    "main": "./extension.js",
     "contributes": {
         "commands": [
             {
                 "command": "current-weather.updateWeather",
-                "title": "Update Weather"
+                "title": "Current Weather: Refresh"
             }
         ]
     },
     "scripts": {
-        "postinstall": "node ./node_modules/vscode/bin/install",
-        "test": "node ./node_modules/vscode/bin/test"
+        "test": "node --test test/weather-data.test.js"
     },
-    "devDependencies": {
-        "typescript": "^2.6.1",
-        "vscode": "^1.1.6",
-        "eslint": "^4.11.0",
-        "@types/node": "^7.0.43",
-        "@types/mocha": "^2.2.42"
-    },
-    "dependencies": {
-        "request-promise": "^4.2.2"
-    }
+    "devDependencies": {}
 }

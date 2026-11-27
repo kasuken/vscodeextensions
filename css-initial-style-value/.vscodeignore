@@ -2,9 +2,12 @@
 .vscode-test/**
 out/test/**
 src/**
+cssinitialvalue.gif
+images/code.png
+images/data.png
+images/font.png
 .gitignore
 vsc-extension-quickstart.md
 **/tsconfig.json
-**/tslint.json
 **/*.map
 **/*.ts

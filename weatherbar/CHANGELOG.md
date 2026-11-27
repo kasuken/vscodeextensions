@@ -4,6 +4,17 @@ All notable changes to the "weatherbar" extension will be documented in this fil
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-11-27
 
-- Initial release
+### Breaking changes
+
+- **VS Code support**: Update to VS Code 1.148 or later. Existing city settings still work; select `WeatherBar.temperatureUnit` to switch from Celsius to Fahrenheit.
+
+### Added
+
+- **Weather settings**: Change the refresh interval and see the feels-like temperature in the status bar tooltip.
+
+### Changed
+
+- **Weather data**: Open-Meteo provides city search and current conditions without an API key.
+- **Marketplace icon**: WeatherBar has a new logo.
