@@ -1,27 +1,20 @@
-# CSS Initial Style value
+# CSS Initial Style Value
 
-With this extension you can see the initial values for each property in your CSS, Less, Sass, SCSS files.
+Hover over a CSS property to see its initial value and a link to MDN documentation.
 
-For more information about Initial values and how they works, follow this link: [https://css-tricks.com/getting-acquainted-with-initial/](https://css-tricks.com/getting-acquainted-with-initial/)
+![Hover over the position property to see its initial value, static, and a link to MDN.](images/hover.png)
 
 ## Features
 
-How it works:
+- Works in CSS, Less, Sass, and SCSS files.
+- Shows initial values for known CSS properties, including grouped shorthand properties.
+- Safely ignores unknown and custom properties rather than failing.
+- Includes an MDN link when one is available in the bundled property data.
 
-![feature X](cssinitialvalue.gif)
+## Requirements
 
-## Release Notes
+Visual Studio Code 1.148 or later.
 
-### 1.0.0
+## Development
 
-Initial release
-
-### 1.0.1
-
-#### New features
-
-- documentation url in the hover box
-
-### 1.0.2
-
-Changed the MDN url in the box
+Run `npm install`, `npm test`, and `npm run compile` from this directory.

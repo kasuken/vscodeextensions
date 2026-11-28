@@ -1,57 +1,51 @@
 {
   "name": "my-public-ip",
-  "displayName": "My Public Ip",
-  "description": "Display your public ip on the status bar",
-  "version": "0.0.8",
+  "displayName": "My Public IP",
+  "description": "Show your public IP address in the status bar",
+  "version": "1.1.0",
   "publisher": "emanuelebartolesi",
   "author": {
     "name": "Emanuele Bartolesi"
   },
-  "license": "SEE LICENSE IN LICENSE.txt",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/kasuken/vscodeextensions/issues",
     "email": "bartolesiemanuele@hotmail.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kasuken/vscodeextensions.git"
+    "url": "https://github.com/kasuken/vscodeextensions.git",
+    "directory": "my-public-ip"
   },
   "icon": "images/icon.png",
   "galleryBanner": {
-    "color": "#FFFFFF",
-    "theme": "light"
+    "color": "#07112E",
+    "theme": "dark"
   },
   "homepage": "https://github.com/kasuken/vscodeextensions/blob/master/README.md",
   "engines": {
-    "vscode": "^1.30.0"
+    "vscode": "^1.148.0"
   },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "categories": [
     "Other"
   ],
-  "activationEvents": [
-    "*"
-  ],
-  "main": "./extension",
+  "main": "./extension.js",
   "contributes": {
     "commands": [
       {
         "command": "mypublicip.updateMyIp",
-        "title": "Show my public Ip"
+        "title": "My Public IP: Refresh"
+      },
+      {
+        "command": "mypublicip.openMyIpSite",
+        "title": "My Public IP: Open IP Details"
       }
     ]
   },
   "scripts": {
-    "postinstall": "node ./node_modules/vscode/bin/install",
-    "test": "node ./node_modules/vscode/bin/test"
-  },
-  "devDependencies": {
-    "typescript": "^2.6.1",
-    "vscode": "^1.1.6",
-    "eslint": "^4.11.0",
-    "@types/node": "^7.0.43",
-    "@types/mocha": "^2.2.42"
-  },
-  "dependencies": {
-    "request-promise": "^4.2.2"
+    "test": "node --test test/ip-utils.test.js"
   }
 }

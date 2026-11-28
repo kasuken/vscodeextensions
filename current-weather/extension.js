@@ -1,38 +1,70 @@
-const vscode = require('vscode');
-const rp = require("request-promise");
+const vscode = require("vscode");
+const { describeWeather } = require("./weather-data");
 
-function UpdateWeather() {
-    const options = {
-        method: "GET",
-        uri: "http://api.weatherstack.com//v1/current.json?key=4cb51e4aeb5f48d0b3d02832181803&q=auto:ip",
-        headers: {
-          "User-Agent": "Request-Promise"
-        },
-        json: true
-      };
-    
-      rp(options).then(r => {
-        var currentWeather = r;
+async function fetchJson(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+  if (!response.ok) {
+    throw new Error(`Weather service returned HTTP ${response.status}`);
+  }
+  return response.json();
+}
 
-        vscode.window.setStatusBarMessage("$(radio-tower) Current Weather at " + currentWeather.location.name + ": " + currentWeather.current.condition.text + " - Temp: " + currentWeather.current.temp_c + "°");
-        vscode.window.showInformationMessage ('The weather in ' + currentWeather.location.name + " is " + currentWeather.current.condition.text + " with a temperature of " + currentWeather.current.temp_c + "°.");
-      });
+async function getLocation() {
+  const location = await fetchJson("https://ipapi.co/json/");
+  if (location.error || !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) {
+    throw new Error("Could not determine location from your IP address");
+  }
+  return location;
+}
+
+async function updateWeather(statusBar) {
+  statusBar.text = "$(sync~spin) Current weather";
+  statusBar.tooltip = "Looking up your approximate location and current weather…";
+  statusBar.show();
+
+  try {
+    const location = await getLocation();
+    const url = new URL("https://api.open-meteo.com/v1/forecast");
+    url.search = new URLSearchParams({
+      latitude: String(location.latitude),
+      longitude: String(location.longitude),
+      current: "temperature_2m,weather_code",
+      temperature_unit: "celsius",
+      timezone: "auto",
+    }).toString();
+    const forecast = await fetchJson(url.toString());
+    if (
+      !forecast.current ||
+      !Number.isFinite(forecast.current.temperature_2m) ||
+      !Number.isInteger(forecast.current.weather_code)
+    ) {
+      throw new Error("Weather service returned invalid current conditions");
+    }
+    const [icon, description] = describeWeather(forecast.current.weather_code);
+    const city = location.city || location.region || "your location";
+
+    statusBar.text = `${icon} ${Math.round(forecast.current.temperature_2m)}°C · ${city}`;
+    statusBar.tooltip = `${description} near ${city} (estimated from IP location). Click to refresh.`;
+  } catch (error) {
+    statusBar.text = "$(warning) Weather unavailable";
+    statusBar.tooltip = error instanceof Error ? error.message : String(error);
+  }
 }
 
 function activate(context) {
+  const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, -9);
+  statusBar.command = "current-weather.updateWeather";
+  context.subscriptions.push(statusBar);
 
-    let disposable = vscode.commands.registerCommand('current-weather.updateWeather', function () {
-        UpdateWeather();
-    });
+  context.subscriptions.push(
+    vscode.commands.registerCommand("current-weather.updateWeather", () => updateWeather(statusBar))
+  );
 
-    UpdateWeather();
-
-    setInterval(UpdateWeather, 3600000);
-
-    context.subscriptions.push(disposable);
+  const timer = setInterval(() => void updateWeather(statusBar), 30 * 60_000);
+  context.subscriptions.push({ dispose: () => clearInterval(timer) });
+  void updateWeather(statusBar);
 }
-exports.activate = activate;
 
-function deactivate() {
-}
-exports.deactivate = deactivate;
+function deactivate() {}
+
+module.exports = { activate, deactivate };

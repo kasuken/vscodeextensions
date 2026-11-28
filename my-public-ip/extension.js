@@ -1,46 +1,53 @@
-const vscode = require('vscode');
-const rp = require("request-promise");
+const vscode = require("vscode");
+const { isValidIpAddress } = require("./ip-utils");
 
-function DisplayIp() {
+async function fetchPublicIp() {
+  const response = await fetch("https://api64.ipify.org?format=json", {
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) {
+    throw new Error(`IP service returned HTTP ${response.status}`);
+  }
 
-    const options = {
-        method: "GET",
-        uri: "https://api.ipify.org",
-        headers: {
-          "User-Agent": "Request-Promise"
-        }
-      };
-    
-      rp(options).then(r => {
-        const ip = r;
+  const result = await response.json();
+  if (!isValidIpAddress(result?.ip)) {
+    throw new Error("IP service returned an invalid address");
+  }
+  return result.ip;
+}
 
-        const statusBarItem = vscode.window.createStatusBarItem();
-        statusBarItem.text = "Public Ip: " + ip;
-        statusBarItem.command = "mypublicip.openMyIpSite";
-        
-        statusBarItem.show();
-      });
+async function updateIp(statusBar) {
+  statusBar.text = "$(sync~spin) Public IP";
+  statusBar.tooltip = "Looking up your public IP address…";
+  statusBar.show();
 
+  try {
+    const ip = await fetchPublicIp();
+    statusBar.text = `$(radio-tower) ${ip}`;
+    statusBar.tooltip = "Click to view IP details. Your IP is fetched from ipify.";
+  } catch (error) {
+    statusBar.text = "$(warning) Public IP unavailable";
+    statusBar.tooltip = error instanceof Error ? error.message : String(error);
+  }
 }
 
 function activate(context) {
+  const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, -8);
+  statusBar.command = "mypublicip.openMyIpSite";
+  context.subscriptions.push(statusBar);
 
-    let updateMyIp = vscode.commands.registerCommand('mypublicip.updateMyIp', function () {
-        DisplayIp();
-    });
+  context.subscriptions.push(
+    vscode.commands.registerCommand("mypublicip.updateMyIp", () => updateIp(statusBar)),
+    vscode.commands.registerCommand("mypublicip.openMyIpSite", () =>
+      vscode.env.openExternal(vscode.Uri.parse("https://whatismyip.com/"))
+    )
+  );
 
-    context.subscriptions.push(updateMyIp);
-
-    let openMyIpSite = vscode.commands.registerCommand('mypublicip.openMyIpSite', function () {
-        vscode.commands.executeCommand('vscode.open', vscode.Uri.parse('https://www.whatismyip.com/'));
-    });
-
-    context.subscriptions.push(openMyIpSite);
-
-    DisplayIp();
+  const timer = setInterval(() => void updateIp(statusBar), 60 * 60_000);
+  context.subscriptions.push({ dispose: () => clearInterval(timer) });
+  void updateIp(statusBar);
 }
-exports.activate = activate;
 
-function deactivate() {
-}
-exports.deactivate = deactivate;
+function deactivate() {}
+
+module.exports = { activate, deactivate, fetchPublicIp };
