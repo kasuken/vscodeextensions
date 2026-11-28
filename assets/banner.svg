@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">VS Code Extensions</title>
+  <desc id="description">Five tools for your editor: Bitcoin rates, city weather, local weather, public IP, and CSS initial values.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#11243a"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#74a8cf" stroke-opacity=".14"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="1198" height="298" rx="15"/>
+    </clipPath>
+    <rect id="tile" width="64" height="64" rx="11" fill="#13243a" stroke="#31475f"/>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="298" rx="15" fill="url(#background)" stroke="#31475f" stroke-width="2"/>
+  <path d="M694 0H1200V300H584Z" fill="url(#grid)" clip-path="url(#frame)"/>
+  <path d="M62 65H117" stroke="#53e0ec" stroke-width="3" stroke-linecap="round"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="60" y="155" fill="#f3f7ff" font-size="61" font-weight="750" letter-spacing="-2">VS Code Extensions</text>
+    <text x="63" y="202" fill="#b9c9de" font-size="25">Five tools for your everyday editor.</text>
+  </g>
+
+  <g transform="translate(702 49)">
+    <rect width="438" height="202" rx="14" fill="#0c1728" stroke="#31475f" stroke-width="1.5"/>
+    <path d="M0 50H438" stroke="#31475f"/>
+    <circle cx="23" cy="25" r="3" fill="#53e0ec"/>
+    <text x="36" y="30" fill="#dbe7f6" font-family="ui-monospace, Consolas, monospace" font-size="14">extensions</text>
+    <text x="412" y="30" fill="#8fa9c6" font-family="ui-monospace, Consolas, monospace" font-size="13" text-anchor="end">05 TOOLS</text>
+
+    <g transform="translate(23 75)">
+      <use href="#tile"/>
+      <circle cx="32" cy="32" r="17" fill="none" stroke="#ffba58" stroke-width="2"/>
+      <path d="M24 25h10a4 4 0 0 1 0 8H27m7 0a4 4 0 0 1 0 8H24m3-16v16m3-20v4m4-4v4m-4 16v4m4-4v4" fill="none" stroke="#ffba58" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(105 75)">
+      <use href="#tile"/>
+      <circle cx="40" cy="24" r="9" fill="#ffba58"/>
+      <path d="M22 41a8 8 0 0 1-1-16 11 11 0 0 1 20 2 7 7 0 0 1 0 14Z" fill="#53e0ec" stroke="#13243a" stroke-width="2"/>
+      <path d="m27 45-3 5m12-5-3 5" stroke="#53e0ec" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(187 75)">
+      <use href="#tile"/>
+      <path d="M32 50c-6-7-15-16-15-23a15 15 0 0 1 30 0c0 7-9 16-15 23Z" fill="none" stroke="#53e0ec" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="32" cy="27" r="6" fill="#ffba58"/>
+    </g>
+    <g transform="translate(269 75)">
+      <use href="#tile"/>
+      <g fill="none" stroke="#8baaff" stroke-width="2">
+        <circle cx="32" cy="32" r="16"/>
+        <ellipse cx="32" cy="32" rx="7" ry="16"/>
+        <path d="M16 32h32"/>
+      </g>
+      <circle cx="45" cy="23" r="3.5" fill="#53e0ec"/>
+    </g>
+    <g transform="translate(351 75)">
+      <use href="#tile"/>
+      <path d="M25 19h-3a4 4 0 0 0-4 4v4a5 5 0 0 1-5 5 5 5 0 0 1 5 5v4a4 4 0 0 0 4 4h3m14-26h3a4 4 0 0 1 4 4v4a5 5 0 0 0 5 5 5 5 0 0 0-5 5v4a4 4 0 0 1-4 4h-3" fill="none" stroke="#53e0ec" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="28" width="8" height="8" rx="2" fill="#ffba58"/>
+    </g>
+
+    <g fill="#b9c9de" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.1" text-anchor="middle">
+      <text x="55" y="164">BTC</text>
+      <text x="137" y="164">CITY</text>
+      <text x="219" y="164">LOCAL</text>
+      <text x="301" y="164">IP</text>
+      <text x="383" y="164">CSS</text>
+    </g>
+  </g>
+</svg>
