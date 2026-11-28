@@ -4,6 +4,12 @@ All notable changes to the "bitcoin-bar" extension will be documented in this fi
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.1.0] - 2026-11-28
+
+### Added
+
+- **Status bar screenshot**: See how the Bitcoin rate appears in VS Code before installing.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

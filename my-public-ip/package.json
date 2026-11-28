@@ -2,7 +2,7 @@
   "name": "my-public-ip",
   "displayName": "My Public IP",
   "description": "Show your public IP address in the status bar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "emanuelebartolesi",
   "author": {
     "name": "Emanuele Bartolesi"

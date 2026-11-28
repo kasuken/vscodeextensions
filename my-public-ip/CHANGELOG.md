@@ -3,6 +3,12 @@ All notable changes to the "my-public-ip" extension will be documented in this f
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.1.0] - 2026-11-28
+
+### Added
+
+- **Status bar screenshot**: See how an example IP address appears in VS Code.
+
 ## [1.0.0] - 2026-11-27
 
 ### Breaking changes

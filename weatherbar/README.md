@@ -2,6 +2,8 @@
 
 Show current weather for a city in the VS Code status bar.
 
+![WeatherBar showing partly cloudy weather and 18°C in London in the VS Code status bar.](images/status-bar.png)
+
 ## Features
 
 - Search for a city with **WeatherBar: Set Location** or click the status bar item.

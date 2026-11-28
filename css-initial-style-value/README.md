@@ -2,6 +2,8 @@
 
 Hover over a CSS property to see its initial value and a link to MDN documentation.
 
+![Hover over the position property to see its initial value, static, and a link to MDN.](images/hover.png)
+
 ## Features
 
 - Works in CSS, Less, Sass, and SCSS files.

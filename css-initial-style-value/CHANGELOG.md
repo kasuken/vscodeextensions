@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0] - 2026-11-28
+
+### Added
+
+- **Hover screenshot**: Preview the initial value and MDN link in a CSS editor hover.
+
 ## [2.0.0] - 2026-11-27
 
 ### Breaking changes

@@ -2,6 +2,8 @@
 
 Display your public IP address in the VS Code status bar.
 
+![My Public IP showing the example address 203.0.113.42 in the VS Code status bar.](images/status-bar.png)
+
 ## Features
 
 - Shows and refreshes the public IPv4 or IPv6 address.

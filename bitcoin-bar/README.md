@@ -2,6 +2,8 @@
 
 See the latest published daily Bitcoin rate in your VS Code status bar. The extension checks for updates automatically.
 
+![Bitcoin Bar showing a sample Bitcoin price of $90,542.37 in the VS Code status bar.](images/status-bar.png)
+
 ## Features
 
 - Displays the BTC price in USD, EUR, GBP, JPY, CAD, or AUD.

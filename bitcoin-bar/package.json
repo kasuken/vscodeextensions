@@ -2,7 +2,7 @@
   "name": "bitcoin-bar",
   "displayName": "Bitcoin Bar",
   "description": "Daily Bitcoin rates in your VS Code status bar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "engines": {
     "vscode": "^1.148.0"
   },

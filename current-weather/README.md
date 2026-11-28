@@ -2,6 +2,8 @@
 
 Show current weather near your approximate IP-based location in the VS Code status bar.
 
+![Current Weather showing overcast weather and 12°C in Seattle in the VS Code status bar.](images/status-bar.png)
+
 ## Features
 
 - Displays the current temperature and weather conditions.
