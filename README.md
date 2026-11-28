@@ -1,3 +1,5 @@
+![](assets/banner.svg)
+
 # Visual Studio Code Extensions
 
 Five standalone extensions for Visual Studio Code. Check Bitcoin rates, weather, or your public IP in the status bar, and look up CSS initial values without leaving your editor.
